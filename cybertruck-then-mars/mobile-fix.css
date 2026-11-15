@@ -1,0 +1,83 @@
+/* mobile-fix.css for cybertruck-then-mars: core.css + mars.css. */
+/* mobile-fix core CSS */
+html, body { overscroll-behavior: none; -webkit-text-size-adjust: 100%; }
+html.mfx-touch, html.mfx-touch body {
+  touch-action: none;                   /* no pan / pinch / double-tap zoom on the page; scroll panels opt back in */
+  -webkit-user-select: none; user-select: none;
+  -webkit-touch-callout: none;           /* no iOS long-press callout */
+  -webkit-tap-highlight-color: transparent;
+}
+html.mfx-touch canvas, html.mfx-touch button, .mfx-ctl, .mfx-ctl * { touch-action: none; -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; }
+html.mfx-touch img { -webkit-user-drag: none; pointer-events: none; }
+#mfx-help { position: fixed; inset: 0; z-index: 2147483000; display: flex; align-items: center; justify-content: center;
+  padding: max(12px, env(safe-area-inset-top)) max(12px, env(safe-area-inset-right)) max(12px, env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left));
+  overflow-y: auto; touch-action: pan-y; }
+#mfx-help .mfx-help-card { margin: auto; width: 100%; max-width: 360px; }
+#mfx-help ul { margin: 0; padding: 0; list-style: none; }
+#mfx-help #mfx-help-ok { display: block; width: 100%; min-height: 48px; cursor: pointer; touch-action: manipulation; }
+
+/* Cybertruck then Mars touch layer, in the game's palette (#07080c / #12141a / line #2a2e38 / accent #d7dbe3,
+   Barlow Condensed + IBM Plex Mono). */
+.mfx-hide { display: none !important; }
+.mfx-ctl { position: fixed; inset: auto 0 0 0; z-index: 30; display: flex; align-items: flex-end; justify-content: space-between;
+  padding: 0 max(16px, env(safe-area-inset-right)) max(16px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
+  pointer-events: none; }
+.mfx-ctl[hidden] { display: none; }
+.mfx-ctl .mfx-btn { pointer-events: auto; border: 1px solid #2a2e38; color: #ece8e1; background: rgba(18, 20, 26, 0.82);
+  font-family: "Barlow Condensed", "Arial Narrow", Impact, sans-serif; border-radius: 12px; display: grid; place-items: center;
+  -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); transition: transform .06s, background .06s; }
+.mfx-ctl .mfx-btn.mfx-on { transform: scale(0.95); background: rgba(215, 219, 227, 0.28); }
+.mfx-steer { display: flex; gap: 12px; }
+.mfx-left, .mfx-right { width: 76px; height: 76px; font-size: 28px; }
+.mfx-thr { width: 112px; height: 112px; border-radius: 18px !important; background: #d7dbe3 !important; color: #07080c !important; align-content: center; gap: 4px; }
+.mfx-thr.mfx-on { background: #ffffff !important; box-shadow: 0 0 0 3px rgba(215, 219, 227, 0.35), 0 0 28px rgba(255, 140, 60, 0.45); }
+.mfx-thr b { font-size: 22px; letter-spacing: .04em; line-height: 1; }
+.mfx-thr small { font-family: "IBM Plex Mono", ui-monospace, monospace; font-size: 9px; letter-spacing: .02em; line-height: 1.2; opacity: .75; padding: 0 6px; text-align: center; white-space: normal; }
+@media (orientation: landscape) and (max-height: 520px) {
+  .mfx-left, .mfx-right { width: 68px; height: 68px; }
+  .mfx-thr { width: 100px; height: 100px; }
+  .mfx-ctl { padding-bottom: max(12px, env(safe-area-inset-bottom)); }
+}
+
+/* HUD pause / mute: keep >= 44px. */
+button[aria-label="Pause"], button[aria-label="Mute"], button[aria-label="Unmute"] { min-width: 44px; min-height: 44px; }
+
+/* Title screen: Launch button was pushed off-screen in landscape and in the arcade iframe. */
+.mfx-title { overflow-y: auto; touch-action: pan-y; -webkit-overflow-scrolling: touch; }
+@media (orientation: landscape) and (max-height: 520px) {
+  .mfx-title { display: grid !important; grid-template-columns: 1.1fr 1fr; align-items: end; }
+  .mfx-title > div:first-child { align-self: start; padding-top: max(14px, env(safe-area-inset-top)); padding-bottom: 12px; }
+  .mfx-title > div:first-child h1, .mfx-title > div:first-child .text-5xl { font-size: 2.6rem; }
+  .mfx-title > div:last-child { padding-top: 12px; padding-bottom: max(14px, env(safe-area-inset-bottom)); background: none; }
+  .mfx-title { background: linear-gradient(90deg, rgba(7, 8, 12, 0.85), rgba(7, 8, 12, 0.35) 60%, rgba(7, 8, 12, 0.6)); }
+  .mfx-title > div:first-child { background: none; }
+  .mfx-title .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-bottom: 12px; }
+}
+@media (orientation: portrait) and (max-height: 560px) {
+  .mfx-title > div:first-child { padding-bottom: 8px; }
+  .mfx-title > div:first-child .text-5xl { font-size: 2.4rem; }
+  .mfx-title > div:last-child { padding-top: 8px; }
+}
+
+/* Touch how-to card */
+#mfx-help { background: rgba(7, 8, 12, 0.82); font-family: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif; }
+#mfx-help .mfx-help-card { background: #12141a; color: #ece8e1; border: 1px solid #2a2e38; border-radius: 10px; padding: 18px 20px; }
+#mfx-help .mfx-help-kicker { margin: 0; font-family: "IBM Plex Mono", ui-monospace, monospace; font-size: 11px; letter-spacing: .28em; text-transform: uppercase; color: #8b909c; }
+#mfx-help h2 { margin: 6px 0 12px; font-family: "Barlow Condensed", "Arial Narrow", Impact, sans-serif; font-weight: 600; font-size: 34px; line-height: 1; }
+#mfx-help li { margin: 0 0 9px; font-size: 14px; line-height: 1.35; color: #c9c6c0; }
+#mfx-help b { color: #ece8e1; font-family: "IBM Plex Mono", ui-monospace, monospace; font-weight: 500; }
+#mfx-help #mfx-help-ok { margin-top: 12px; border: 1px solid #2a2e38; border-radius: 10px; background: #d7dbe3; color: #07080c;
+  font-family: "Barlow Condensed", "Arial Narrow", Impact, sans-serif; font-weight: 600; font-size: 20px; letter-spacing: .03em; }
+@media (orientation: landscape) and (max-height: 520px) {
+  #mfx-help .mfx-help-card { max-width: 560px; padding: 12px 18px; }
+  #mfx-help h2 { font-size: 28px; margin-bottom: 8px; }
+  #mfx-help li { margin-bottom: 4px; font-size: 13px; }
+}
+
+/* Mission report / Truck down cards: in short landscape and the arcade iframe they could clip off the top.
+   Make the overlay scrollable and center the card safely. */
+@media (max-height: 520px) {
+  .absolute.inset-0.z-20.items-end { overflow-y: auto; touch-action: pan-y; align-items: flex-start !important; padding-top: max(10px, env(safe-area-inset-top)); padding-bottom: max(10px, env(safe-area-inset-bottom)); }
+  .absolute.inset-0.z-20.items-end > div { margin-top: auto; margin-bottom: auto; padding: 16px; }
+  .absolute.inset-0.z-20.items-end > div > div:last-child:has(button) { position: sticky; bottom: -16px; margin-bottom: -16px; padding: 10px 0 16px; background: #12141a; }
+}

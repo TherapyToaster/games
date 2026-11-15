@@ -1,0 +1,38 @@
+/* mobile-fix.css for feed-fat-coty: core.css + feed.css. */
+/* mobile-fix core CSS */
+html, body { overscroll-behavior: none; -webkit-text-size-adjust: 100%; }
+html.mfx-touch, html.mfx-touch body {
+  touch-action: none;                   /* no pan / pinch / double-tap zoom on the page; scroll panels opt back in */
+  -webkit-user-select: none; user-select: none;
+  -webkit-touch-callout: none;           /* no iOS long-press callout */
+  -webkit-tap-highlight-color: transparent;
+}
+html.mfx-touch canvas, html.mfx-touch button, .mfx-ctl, .mfx-ctl * { touch-action: none; -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; }
+html.mfx-touch img { -webkit-user-drag: none; pointer-events: none; }
+#mfx-help { position: fixed; inset: 0; z-index: 2147483000; display: flex; align-items: center; justify-content: center;
+  padding: max(12px, env(safe-area-inset-top)) max(12px, env(safe-area-inset-right)) max(12px, env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left));
+  overflow-y: auto; touch-action: pan-y; }
+#mfx-help .mfx-help-card { margin: auto; width: 100%; max-width: 360px; }
+#mfx-help ul { margin: 0; padding: 0; list-style: none; }
+#mfx-help #mfx-help-ok { display: block; width: 100%; min-height: 48px; cursor: pointer; touch-action: manipulation; }
+
+/* Feed Fat Coty touch overlay, in the game's palette (ink / cream / gold / neon pink, Fredoka + Nunito) */
+#mfx-help { background: rgba(20, 12, 18, 0.78); font-family: "Nunito", system-ui, sans-serif; }
+#mfx-help .mfx-help-card { background: #2a211c; color: #f7efe3; border-radius: 14px; padding: 20px 20px 18px;
+  box-shadow: 0 0 0 1px rgba(255, 196, 58, 0.55), 0 12px 40px rgba(0, 0, 0, 0.5); }
+#mfx-help .mfx-help-kicker { margin: 0; font-size: 12px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: #ffc43a; }
+#mfx-help h2 { margin: 4px 0 12px; font-family: "Fredoka", "Nunito", system-ui, sans-serif; font-weight: 700; font-size: 30px; line-height: 1; color: #f4e4c1; text-shadow: 0 2px #ff3d9a; }
+#mfx-help li { margin: 0 0 8px; padding-left: 18px; position: relative; font-size: 15px; font-weight: 700; line-height: 1.3; }
+#mfx-help li::before { content: ""; position: absolute; left: 2px; top: .45em; width: 8px; height: 8px; border-radius: 50%; background: #ffc43a; }
+#mfx-help b { color: #ffc43a; }
+#mfx-help #mfx-help-ok { margin-top: 14px; border: 0; border-radius: 10px; background: #ff3d9a; color: #fff;
+  font-family: "Fredoka", "Nunito", system-ui, sans-serif; font-weight: 700; font-size: 20px; }
+
+/* Short landscape phones: the HUD used to sit right over Coty's face (his mouth is the drop target).
+   Stack the HUD boxes in a narrow left column so Coty stays visible. */
+@media (orientation: landscape) and (max-height: 520px) {
+  canvas[aria-label="Feed Fat Coty game"] + div { align-items: flex-start; gap: 6px; padding-top: max(8px, env(safe-area-inset-top)); padding-left: max(12px, env(safe-area-inset-left)); padding-right: max(12px, env(safe-area-inset-right)); }
+  canvas[aria-label="Feed Fat Coty game"] + div > .max-w-md { max-width: min(32vw, 280px); }
+  canvas[aria-label="Feed Fat Coty game"] + div .game-title { font-size: 1.35rem; }
+  canvas[aria-label="Feed Fat Coty game"] + div > .max-w-md > p:last-child { display: none; }
+}

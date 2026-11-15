@@ -1,0 +1,53 @@
+/* mobile-fix.css for final-bite: core.css + bite.css. */
+/* mobile-fix core CSS */
+html, body { overscroll-behavior: none; -webkit-text-size-adjust: 100%; }
+html.mfx-touch, html.mfx-touch body {
+  touch-action: none;                   /* no pan / pinch / double-tap zoom on the page; scroll panels opt back in */
+  -webkit-user-select: none; user-select: none;
+  -webkit-touch-callout: none;           /* no iOS long-press callout */
+  -webkit-tap-highlight-color: transparent;
+}
+html.mfx-touch canvas, html.mfx-touch button, .mfx-ctl, .mfx-ctl * { touch-action: none; -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; }
+html.mfx-touch img { -webkit-user-drag: none; pointer-events: none; }
+#mfx-help { position: fixed; inset: 0; z-index: 2147483000; display: flex; align-items: center; justify-content: center;
+  padding: max(12px, env(safe-area-inset-top)) max(12px, env(safe-area-inset-right)) max(12px, env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left));
+  overflow-y: auto; touch-action: pan-y; }
+#mfx-help .mfx-help-card { margin: auto; width: 100%; max-width: 360px; }
+#mfx-help ul { margin: 0; padding: 0; list-style: none; }
+#mfx-help #mfx-help-ok { display: block; width: 100%; min-height: 48px; cursor: pointer; touch-action: manipulation; }
+
+/* Final Bite touch overlay, in the game's palette (ink / pink / gold, Lilita One + Nunito) */
+#mfx-help { background: rgba(18, 8, 15, 0.8); font-family: "Nunito", system-ui, sans-serif; }
+#mfx-help .mfx-help-card { background: #2a1824; color: #f7efe3; border-radius: 14px; padding: 18px 20px; text-align: center;
+  box-shadow: 0 0 0 1px rgba(247, 239, 227, 0.16), 0 12px 40px rgba(0, 0, 0, 0.55); }
+#mfx-help .mfx-help-kicker { margin: 0; font-size: 11px; font-weight: 800; letter-spacing: .2em; text-transform: uppercase; color: #f5c14a; }
+#mfx-help h2 { margin: 2px 0 12px; font-family: "Lilita One", "Nunito", system-ui, sans-serif; font-weight: 400; font-size: 32px; line-height: 1; color: #f7efe3; text-shadow: 0 2px #9d124f, 0 4px 10px rgba(26, 20, 16, 0.45); }
+#mfx-help ul { text-align: left; }
+#mfx-help li { margin: 0 0 8px; font-size: 14px; font-weight: 700; line-height: 1.3; }
+#mfx-help b { color: #f5c14a; }
+#mfx-help #mfx-help-ok { margin-top: 12px; border: 0; border-radius: 10px; background: #ff2d8a; color: #fff5f8;
+  font-family: "Lilita One", "Nunito", system-ui, sans-serif; font-size: 20px; min-height: 52px; }
+@media (orientation: landscape) and (max-height: 520px) {
+  #mfx-help .mfx-help-card { max-width: 560px; padding: 12px 18px; }
+  #mfx-help h2 { font-size: 26px; margin-bottom: 8px; }
+  #mfx-help li { margin-bottom: 4px; font-size: 13px; }
+}
+
+/* Start / Game over / Victory cards overflowed short landscape screens and the arcade iframe,
+   pushing the Start button below the fold. Compact them and keep the action button pinned in view. */
+@media (max-height: 520px) {
+  .z-40.overflow-y-auto { padding-top: max(8px, env(safe-area-inset-top)); padding-bottom: max(8px, env(safe-area-inset-bottom)); }
+  .z-40.overflow-y-auto > div { padding: 12px 18px; max-width: 34rem; }
+  .z-40.overflow-y-auto > div .game-title { font-size: 1.9rem; }
+  .z-40.overflow-y-auto > div > p, .z-40.overflow-y-auto > div > div { margin-top: 6px; font-size: 0.8rem; line-height: 1.25; }
+  .z-40.overflow-y-auto > div > button { position: sticky; bottom: 0; margin-top: 10px; min-height: 48px; box-shadow: 0 -10px 16px #2a1824; }
+}
+
+/* Short portrait viewports (e.g. the ARTcade iframe on a 375x667 phone): the fixed 16:9 stage plus the
+   control deck did not fit, so Kick/Punch fell off the bottom. Let the stage shrink so the deck always fits. */
+@media (orientation: portrait) and (max-height: 640px) and (max-width: 900px),
+       (orientation: portrait) and (max-height: 640px) and (pointer: coarse) {
+  .stage-frame { aspect-ratio: auto; flex: 1 1 auto; min-height: 120px; }
+  .touch-deck { flex: none; padding-top: 8px; }
+  .touch-deck > div:first-child { display: none; }
+}
