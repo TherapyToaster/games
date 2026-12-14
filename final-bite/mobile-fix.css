@@ -51,3 +51,23 @@ html.mfx-touch img { -webkit-user-drag: none; pointer-events: none; }
   .touch-deck { flex: none; padding-top: 8px; }
   .touch-deck > div:first-child { display: none; }
 }
+
+/* Final Bite: on short landscape screens (phones on their side) shrink the top-left HUD so the
+   health and boss bars stop covering the fight. Desktop and portrait are untouched. */
+@media (orientation: landscape) and (max-height: 520px) {
+  .hud-desktop { padding-top: 6px !important; padding-left: 12px !important; padding-right: 12px !important; }
+  .hud-desktop > div:first-child > div:first-child { padding: 2px 8px !important; }
+  .hud-desktop > div:first-child > div:first-child > p:first-child { font-size: 1.05rem !important; line-height: 1.1 !important; }
+  .hud-desktop > div:first-child > div:first-child > p + p { font-size: 9px !important; line-height: 12px !important; }
+  .hud-desktop > div:first-child > div:last-child > div { padding: 2px 8px !important; }
+  .hud-desktop > div:first-child > div:last-child > div > p:first-child { font-size: 9px !important; line-height: 11px !important; }
+  .hud-desktop > div:first-child > div:last-child > div > p + p { font-size: 1rem !important; line-height: 1.1 !important; }
+  .hud-desktop { gap: 0 !important; row-gap: 0 !important; }
+  .hud-desktop > div + div { margin-top: 3px !important; }
+  .hud-desktop button.size-11 { width: 38px !important; height: 38px !important; }
+  .hud-desktop .max-w-xs, .hud-desktop .max-w-sm { max-width: 180px !important; }
+  .hud-desktop .max-w-xs .text-xs, .hud-desktop .max-w-sm .text-xs, .hud-desktop .max-w-xs .mb-1, .hud-desktop .max-w-sm .mb-1 { font-size: 9px !important; line-height: 11px !important; }
+  .hud-desktop .max-w-xs .mb-1, .hud-desktop .max-w-sm .mb-1 { margin-bottom: 1px !important; }
+  .hud-desktop .max-w-xs .mt-1, .hud-desktop .max-w-sm .mt-1 { margin-top: 1px !important; }
+  .hud-desktop .overflow-hidden.rounded-full { height: 7px !important; }
+}

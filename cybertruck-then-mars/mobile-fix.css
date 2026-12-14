@@ -81,3 +81,8 @@ button[aria-label="Pause"], button[aria-label="Mute"], button[aria-label="Unmute
   .absolute.inset-0.z-20.items-end > div { margin-top: auto; margin-bottom: auto; padding: 16px; }
   .absolute.inset-0.z-20.items-end > div > div:last-child:has(button) { position: sticky; bottom: -16px; margin-bottom: -16px; padding: 10px 0 16px; background: #12141a; }
 }
+
+/* Polish: on phones the original end-card buttons (flex-1 inside flex-col) collapse to ~24px tall. Keep them 48px. */
+@media (max-width: 639px) {
+  div.flex.flex-col.sm\:flex-row > button { flex: 0 0 auto; min-height: 48px; }
+}

@@ -148,7 +148,7 @@ window.MFX = window.MFX || {}; window.MFX.gameGlobal = '__finalBite';
 (function () {
   window.MFX.help({
     key: 'final-bite-touch-help-v1',
-    kicker: 'Bake & rise',
+    kicker: 'Butter Up. Throw Down.',
     title: 'How to brawl',
     lines: [
       '<b>Left thumb:</b> drag the stick to walk. Push up or down to change lane.',
