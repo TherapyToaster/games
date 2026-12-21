@@ -7,6 +7,7 @@
   <meta name="description" content="Aim, set power, FIRE. Play Toaster Tanks, Mr. Toasty's Pocket Tanks-style artillery game, free in your browser. No download. 💥">
   <link rel="canonical" href="https://www.therapytoaster.com/toaster-tanks">
   <link rel="icon" href="data:,">
+  <script src="https://therapytoaster.github.io/tt-live/arcade/hs-report-v1.js" data-slug="tanks"></script>
     <style>
     html, body { margin: 0; min-height: 100%; background: #05070d; }
     .page-section { min-height: 100vh; padding: 12px 10px 16px; box-sizing: border-box; }
@@ -2208,6 +2209,14 @@ var S = g.S;
 dbg.matches++;
 dbg.results.push({ win: win, mode: g.opts.mode, levels: g.levels.slice(), map: g.mapId, shots: S.shots, hp: [S.p[0].hp, S.p[1].hp], score: [S.p[0].score, S.p[1].score] });
 ui.showOver(win, g.lastQuip || '');
+// ARTcade high score: report the higher player's score once per finished match (not the attract demo behind the menu).
+try {
+if (!g.quiet) {
+var topScore = Math.floor(Math.max(Number(S.p[0].score) || 0, Number(S.p[1].score) || 0));
+if (topScore > 99999999) topScore = 99999999;
+if (topScore > 0 && typeof window.__ttHS === 'function') window.__ttHS(topScore);
+}
+} catch (e) { /* never break the game */ }
 });
 g.on('shot', function (sh) { dbg.shots++; if (sh.dmg[sh.by ^ 1] > 0) dbg.hits++; });
 ui.openMenu();
